@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>A Little Love For You ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+
+<canvas id="heart"></canvas>
+
+<script>
+    const canvas = document.getElementById("heart");
+    const ctx = canvas.getContext("2d");
+
+    let points = [];
+    let i = 0;
+
+    function setup() {
+        canvas.width = window.innerWidth * devicePixelRatio;
+        canvas.height = window.innerHeight * devicePixelRatio;
+
+        ctx.setTransform(
+            devicePixelRatio, 0, 0,
+            devicePixelRatio, 0, 0
+        );
+    }
+
+    setup();
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+
+    // Fit the complete heart inside the screen
+    let unit = Math.min(
+        w / (32 * 17 * 1.15),
+        h / (26 * 17 * 1.15)
+    );
+
+    // Generate heart coordinates
+    for (let scale = 11; scale <= 17; scale++) {
+        for (let j = 0; j < 120; j++) {
+
+            let t = j * Math.PI * 2 / 120;
+
+            let x = 16 * Math.sin(t) ** 3;
+
+            let y = 13 * Math.cos(t)
+                - 5 * Math.cos(2 * t)
+                - 2 * Math.cos(3 * t)
+                - Math.cos(4 * t);
+
+            points.push({
+                x: x * scale,
+                y: y * scale
+            });
+        }
+    }
+
+    // Animate the heart
+    function animate() {
+
+        if (i < points.length) {
+
+            let p = points[i];
+
+            let x = w / 2 + p.x * unit;
+            let y = h / 2 - p.y * unit;
+
+            ctx.fillStyle = "#ffb6c1";
+            ctx.font = "bold 9px Arial";
+            ctx.textAlign = "center";
+
+            ctx.fillText("I love you", x, y);
+
+            i++;
+
+            setTimeout(animate, 15);
+        }
+    }
+
+    animate();
+
+</script>
+
+</body>
+</html>
